@@ -5695,7 +5695,7 @@ EVT_BEGIN(iri_09_tentyo_talk)
     SET_VALUE(LW(0), -1)
     ELSE
     CALL(evt_msg_print, 0, STRING("irai_09_002"), 0, STRING("店長"))
-    CALL(evt_pouch_check_item, 90, LW(0))
+    CALL(evt_pouch_check_item, 351, LW(0)) // AP: Courage Shell Pack
     IF_INT_GREATER(LW(0), 0)
     CALL(iri_09_item_tbl_alloc, LW(0))
     LOOP(0)
@@ -5707,13 +5707,13 @@ EVT_BEGIN(iri_09_tentyo_talk)
     BREAK_LOOP
     END_IF
     CALL(evt_msg_print, 0, STRING("irai_09_003"), 0, STRING("店長"))
-    CALL(evt_pouch_remove_item, 90, LW(1))
+    CALL(evt_pouch_remove_item, 351, LW(1)) // AP: Courage Shell Pack
     ADD(GSW(1769), 1)
     IF_INT_EQUAL(GSW(1769), 1)
     SET_VALUE(LF(0), 0)
     BREAK_LOOP
     END_IF
-    CALL(evt_pouch_check_item, 90, LW(0))
+    CALL(evt_pouch_check_item, 351, LW(0)) // AP: Courage Shell Pack
     IF_INT_LESS_OR_EQUAL(LW(0), 0)
     SET_VALUE(LF(0), 0)
     BREAK_LOOP
@@ -7281,7 +7281,7 @@ static USER_FUNC(iri_09_item_tbl_make) {
     s32 i;
 
     for (i = 0; i < n; i++) {
-        iri_09_item_tbl[i] = 90; // AP: item 0x5A (vanilla ITEM_COURAGE_SHELL)
+        iri_09_item_tbl[i] = AP_ITEM_COURAGE_SHELL_PACK; // AP: Courage Shell Pack
     }
     iri_09_item_tbl[i] = -1;
     evtSetValue(event, args[1], (EvtWord)iri_09_item_tbl);

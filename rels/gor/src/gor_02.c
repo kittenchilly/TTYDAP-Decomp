@@ -5316,7 +5316,7 @@ static USER_FUNC(set_talk_memory_ry) {
 
 /** AP: with troublesanity the trunks job uses item 0x51 (its AP stand-in) instead of the Battle Trunks. */
 static s32 ap_gor_trunks_item(void) {
-    return AP_SETTINGS->troubles ? 81 : ITEM_BATTLE_TRUNKS;
+    return AP_SETTINGS->troubles ? AP_ITEM_BATTLE_TRUNK_PACK : ITEM_BATTLE_TRUNKS;
 }
 
 /**

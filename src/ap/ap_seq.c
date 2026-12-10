@@ -159,8 +159,8 @@ void ap_seq_NewFileSetup(void) {
         swSet(2509); // Chapter 3 first strike flag
     }
 
-    pouchGetItem(ITEM_GOLDBOB_GUIDE_3_UNUSED); // the Return Pipe
-    pouchGetItem(ITEM_TRIPLE_DIP);             // the Save Block
+    pouchGetItem(AP_ITEM_RETURN_PIPE); // the Return Pipe
+    pouchGetItem(AP_ITEM_SAVE_BLOCK); // the Save Block
 
     apEnabled = settings->apEnabled != 0;
     if (apEnabled) {

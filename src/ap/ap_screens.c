@@ -328,12 +328,12 @@ BOOL ap_screens_WinItemMain(WindowWork* w, s32* ret) {
     if (w->item.state == 10) {
         if ((w->buttonTrg & PAD_BUTTON_A) && w->item.mode == 1 && marioGetPtr()->characterId == CHARACTER_MARIO) {
             hovered = w->item.skip[w->item.cursor[1]];
-            if (hovered == ITEM_GOLDBOB_GUIDE_3_UNUSED) { // the Return Pipe
+            if (hovered == AP_ITEM_RETURN_PIPE) {
                 runMenuScript(confirm_pipe_evt);
                 *ret = -2;
                 return TRUE;
             }
-            if (hovered == ITEM_TRIPLE_DIP) { // the Save Block key item
+            if (hovered == AP_ITEM_SAVE_BLOCK) { // the Save Block key item
                 runMenuScript(confirm_save_evt);
                 *ret = -2;
                 return TRUE;

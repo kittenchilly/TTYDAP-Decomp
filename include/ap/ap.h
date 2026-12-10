@@ -102,9 +102,6 @@ typedef struct APSettings {
 #include "ap/rel_buffer.h"
 #define AP_REL_BUFFER_SIZE (AP_REL_BUFFER_KIB * 1024)
 
-// Item ids the mod gives a new meaning
-#define ITEM_AP_WALRUS_WHISKERS ITEM_STAR_STONE_UNUSED // 0x69: the item Sailor Bob-omb A's trouble asks for
-
 // Offsets into APSettings for scripts (ap_evt_get_setting)
 #define AP_SETTING_CUTSCENE_SKIP 0x1C
 #define AP_SETTING_BOSS_RANDOMIZER 0x3B

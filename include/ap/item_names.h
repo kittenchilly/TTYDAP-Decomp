@@ -3,28 +3,6 @@
 
 #pragma once
 
-extern const char* ap_goombellaName;
-extern const char* ap_goombellaDescription;
-extern const char* ap_koopsName;
-extern const char* ap_koopsDescription;
-extern const char* ap_flurrieName;
-extern const char* ap_flurrieDescription;
-extern const char* ap_yoshiName;
-extern const char* ap_yoshiDescription;
-extern const char* ap_vivianName;
-extern const char* ap_vivianDescription;
-extern const char* ap_bobberyName;
-extern const char* ap_bobberyDescription;
-extern const char* ap_mowzName;
-extern const char* ap_mowzDescription;
-extern const char* ap_apItemName;
-extern const char* ap_apItemDescription;
-extern const char* ap_tenCoinsName;
-extern const char* ap_tenCoinsDescription;
-extern const char* ap_returnPipeName;
-extern const char* ap_returnPipeDescription;
-extern const char* ap_saveBlockName;
-extern const char* ap_saveBlockDescription;
 extern const char* ap_planeModeName;
 extern const char* ap_planeModeDescription;
 extern const char* ap_paperModeName;
@@ -33,12 +11,6 @@ extern const char* ap_tubeModeName;
 extern const char* ap_tubeModeDescription;
 extern const char* ap_boatModeName;
 extern const char* ap_boatModeDescription;
-extern const char* ap_walrusWhiskersName;
-extern const char* ap_walrusWhiskersDescription;
-extern const char* ap_shellPackName;
-extern const char* ap_shellPackDescription;
-extern const char* ap_trunkPackName;
-extern const char* ap_trunkPackDescription;
 extern const char* ap_elevatorKeyStationName;
 extern const char* ap_cardKey1Name;
 extern const char* ap_cardKey2Name;

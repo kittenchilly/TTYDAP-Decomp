@@ -1464,7 +1464,7 @@ EVT_END()
 
 /** Items the player may hand over in the thief scene: the Briefcase only, ended by -1. */
 static s32 item_tbl[] = {
-    336, -1, // AP: the briefcase moved to item 336 (vanilla ITEM_BRIEFCASE, now the Battle Trunks Pack)
+    ITEM_BRIEFCASE, -1,
 };
 
 /**

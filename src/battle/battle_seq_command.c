@@ -991,11 +991,9 @@ static void _btlcmd_MakeMultiItemTable(BattleWork* wp) {
         cmd->multiItem[num].dipMode = 3;
         if (unit->currentKind == UNIT_MARIO) {
             cmd->multiItem[num].enabled = BtlUnit_CheckWeaponCost(unit, &badgeWeapon_3KaiItem);
-            // AP: the vanilla Triple Dip text and icon (the mod's Save Block took over ITEM_TRIPLE_DIP's entry),
-            // as the partner branch below hardcodes its own
-            cmd->multiItem[num].name = msgSearch("in_3kai_item");
-            cmd->multiItem[num].icon = ICON_TRIPLE_DIP;
-            cmd->multiItem[num].help = "msg_3kai_item";
+            cmd->multiItem[num].name = msgSearch(itemDataTable[ITEM_TRIPLE_DIP].name);
+            cmd->multiItem[num].icon = itemDataTable[ITEM_TRIPLE_DIP].icon_id;
+            cmd->multiItem[num].help = itemDataTable[ITEM_TRIPLE_DIP].description;
             cmd->multiItem[num].cost = (u8)BtlUnit_GetWeaponCost(unit, &badgeWeapon_3KaiItem);
         } else {
             cmd->multiItem[num].enabled = BtlUnit_CheckWeaponCost(unit, &badgeWeapon_3KaiItem);

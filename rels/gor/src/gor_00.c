@@ -1358,7 +1358,7 @@ static USER_FUNC(make_itemsel_table) {
     for (i = 0; i < MAX_KEY_ITEMS; i++) {
         s32 item = pouch->keyItems[i];
 
-        if (item == ITEM_AP_WALRUS_WHISKERS) {
+        if (item == AP_ITEM_WALRUS_WHISKERS) {
             *p++ = item;
             count++;
         }

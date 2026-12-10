@@ -38,74 +38,11 @@ static s8 randBellCost(void) {
     return 6; // unreachable, defensive
 }
 
-static void renames(void) {
-    APSettings* settings = ap_settings();
-
-    itemDataTable[ITEM_SUPER_LUIGI1].name = ap_goombellaName;
-    itemDataTable[ITEM_SUPER_LUIGI1].description = ap_goombellaDescription;
-    itemDataTable[ITEM_SUPER_LUIGI1].icon_id = ICON_PARTY_GOOMBELLA;
-    itemDataTable[ITEM_SUPER_LUIGI2].name = ap_koopsName;
-    itemDataTable[ITEM_SUPER_LUIGI2].description = ap_koopsDescription;
-    itemDataTable[ITEM_SUPER_LUIGI2].icon_id = ICON_PARTY_KOOPS;
-    itemDataTable[ITEM_SUPER_LUIGI3].name = ap_flurrieName;
-    itemDataTable[ITEM_SUPER_LUIGI3].description = ap_flurrieDescription;
-    itemDataTable[ITEM_SUPER_LUIGI3].icon_id = ICON_PARTY_FLURRIE;
-    itemDataTable[ITEM_SUPER_LUIGI4].name = ap_yoshiName;
-    itemDataTable[ITEM_SUPER_LUIGI4].description = ap_yoshiDescription;
-    itemDataTable[ITEM_SUPER_LUIGI4].icon_id = ICON_PARTY_YOSHI + settings->yoshiColor;
-    itemDataTable[ITEM_SUPER_LUIGI5].name = ap_vivianName;
-    itemDataTable[ITEM_SUPER_LUIGI5].description = ap_vivianDescription;
-    itemDataTable[ITEM_SUPER_LUIGI5].icon_id = ICON_PARTY_VIVIAN;
-    itemDataTable[ITEM_FREE_SLOT_1_UNUSED].name = ap_bobberyName;
-    itemDataTable[ITEM_FREE_SLOT_1_UNUSED].description = ap_bobberyDescription;
-    itemDataTable[ITEM_FREE_SLOT_1_UNUSED].icon_id = ICON_PARTY_BOBBERY;
-    itemDataTable[ITEM_FREE_SLOT_2_UNUSED].name = ap_mowzName;
-    itemDataTable[ITEM_FREE_SLOT_2_UNUSED].description = ap_mowzDescription;
-    itemDataTable[ITEM_FREE_SLOT_2_UNUSED].icon_id = ICON_PARTY_MS_MOWZ;
-    itemDataTable[ITEM_FREE_SLOT_3_UNUSED].name = ap_apItemName;
-    itemDataTable[ITEM_FREE_SLOT_3_UNUSED].description = ap_apItemDescription;
-    itemDataTable[ITEM_FREE_SLOT_3_UNUSED].icon_id = AP_ICON_AP_ITEM;
-    itemDataTable[ITEM_GOLDBOB_GUIDE_2_UNUSED].name = ap_tenCoinsName;
-    itemDataTable[ITEM_GOLDBOB_GUIDE_2_UNUSED].description = ap_tenCoinsDescription;
-    itemDataTable[ITEM_GOLDBOB_GUIDE_2_UNUSED].icon_id = ICON_ITEM_COIN;
-    itemDataTable[ITEM_GOLDBOB_GUIDE_3_UNUSED].name = ap_returnPipeName; // the Return Pipe
-    itemDataTable[ITEM_GOLDBOB_GUIDE_3_UNUSED].description = ap_returnPipeDescription;
-    itemDataTable[ITEM_GOLDBOB_GUIDE_3_UNUSED].icon_id = AP_ICON_RETURN_PIPE;
-    itemDataTable[ITEM_GOLDBOB_GUIDE_3_UNUSED].type_sort_order = 1;
-    itemDataTable[ITEM_TRIPLE_DIP].name = ap_saveBlockName; // the Save Block key item
-    itemDataTable[ITEM_TRIPLE_DIP].description = ap_saveBlockDescription;
-    itemDataTable[ITEM_TRIPLE_DIP].icon_id = AP_ICON_SAVE_BLOCK;
-    itemDataTable[ITEM_TRIPLE_DIP].type_sort_order = 2;
-    // The battle menu's Triple Dip entry keeps the vanilla text and icon (battle_seq_command.c
-    // _btlcmd_MakeMultiItemTable)
-    itemDataTable[ITEM_AP_WALRUS_WHISKERS].name = ap_walrusWhiskersName;
-    itemDataTable[ITEM_AP_WALRUS_WHISKERS].description = ap_walrusWhiskersDescription;
-    itemDataTable[ITEM_AP_WALRUS_WHISKERS].icon_id = AP_ICON_WALRUS_WHISKERS;
-    itemDataTable[ITEM_PLANE_CURSE].name = ap_planeModeName;
-    itemDataTable[ITEM_PLANE_CURSE].description = ap_planeModeDescription;
-    itemDataTable[ITEM_PAPER_CURSE].name = ap_paperModeName;
-    itemDataTable[ITEM_PAPER_CURSE].description = ap_paperModeDescription;
-    itemDataTable[ITEM_TUBE_CURSE].name = ap_tubeModeName;
-    itemDataTable[ITEM_TUBE_CURSE].description = ap_tubeModeDescription;
-    itemDataTable[ITEM_BOAT_CURSE].name = ap_boatModeName;
-    itemDataTable[ITEM_BOAT_CURSE].description = ap_boatModeDescription;
-    itemDataTable[ITEM_WHACKA_BUMP].sell_price = 30;
-
-    itemDataTable[ITEM_UNUSED_DEFEND_BADGE].icon_id = ICON_SHADOW_SIRENS_MARIO_POSTER;
-    // The real Briefcase lives here now (its old slot hosts the Battle Trunks Pack): the vanilla entry is copied
-    // before that slot is overwritten, so name, description, icon, sort order and key-item data carry over
-    itemDataTable[ITEM_UNUSED_DEFEND_BADGE_P] = itemDataTable[ITEM_BRIEFCASE];
-    itemDataTable[ITEM_MARIO_POSTER].icon_id = AP_ICON_COURAGE_SHELL_PACKAGE;
-    itemDataTable[ITEM_MARIO_POSTER].name = ap_shellPackName;
-    itemDataTable[ITEM_MARIO_POSTER].description = ap_shellPackDescription;
-    itemDataTable[ITEM_BRIEFCASE].icon_id = AP_ICON_BATTLE_TRUNK_PACK;
-    itemDataTable[ITEM_BRIEFCASE].name = ap_trunkPackName;
-    itemDataTable[ITEM_BRIEFCASE].description = ap_trunkPackDescription;
-}
-
 static void prices(void) {
     s32 i;
     s32 divisor;
+
+    itemDataTable[ITEM_WHACKA_BUMP].sell_price = 30;
 
     for (i = ITEM_POWER_JUMP; i < ITEM_TYPE_MAX; i++) {
         if (itemDataTable[i].sell_price >= 250) {
@@ -121,6 +58,15 @@ static void prices(void) {
 }
 
 static void keyRenames(void) {
+    itemDataTable[ITEM_PLANE_CURSE].name = ap_planeModeName;
+    itemDataTable[ITEM_PLANE_CURSE].description = ap_planeModeDescription;
+    itemDataTable[ITEM_PAPER_CURSE].name = ap_paperModeName;
+    itemDataTable[ITEM_PAPER_CURSE].description = ap_paperModeDescription;
+    itemDataTable[ITEM_TUBE_CURSE].name = ap_tubeModeName;
+    itemDataTable[ITEM_TUBE_CURSE].description = ap_tubeModeDescription;
+    itemDataTable[ITEM_BOAT_CURSE].name = ap_boatModeName;
+    itemDataTable[ITEM_BOAT_CURSE].description = ap_boatModeDescription;
+
     itemDataTable[ITEM_ELEVATOR_KEY_0x1A].name = ap_elevatorKeyStationName;
     itemDataTable[ITEM_CARD_KEY_0x1D].name = ap_cardKey1Name;
     itemDataTable[ITEM_CARD_KEY_0x1E].name = ap_cardKey2Name;
@@ -285,7 +231,6 @@ void ap_item_data_Apply(void) {
     APSettings* settings = ap_settings();
     unsigned long old;
 
-    renames();
     prices();
     if (settings->firstAttack) {
         itemDataTable[ITEM_FIRST_ATTACK].bp_cost = 0;

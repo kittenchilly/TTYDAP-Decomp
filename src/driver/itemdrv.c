@@ -1314,7 +1314,9 @@ static void itemseq_GetItem(ItemEntry* entry) {
             } else if (entry->itemId < ITEM_CASTLE_KEY_0x0C) {
                 type = 3;
                 bgm = 3;
-            } else if (entry->itemId < ITEM_DIAMOND_STAR) {
+            // AP: Make all the custom items play the key item jingle.
+            // TODO: Right now off-world AP Items play the normal item jingle, but perhaps we can use different jingles depending on progression type?
+            } else if (entry->itemId < ITEM_DIAMOND_STAR || entry->itemId > AP_ITEM_AP_ITEM) {
                 type = 6;
                 bgm = 1;
             } else if (entry->itemId < KEY_ITEM_MAX) {

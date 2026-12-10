@@ -67,11 +67,11 @@ static void update(void) {
 
     // The Return Pipe and the Save Block key item are always in the bag
     if (ap_checkIfInGameNotBattle() && swByteGet(AP_GSW(0)) != 0 && marioGetPtr()->characterId == CHARACTER_MARIO) {
-        if (!ap_items_ContainsKeyItem(ITEM_GOLDBOB_GUIDE_3_UNUSED)) {
-            pouchGetItem(ITEM_GOLDBOB_GUIDE_3_UNUSED);
+        if (!ap_items_ContainsKeyItem(AP_ITEM_RETURN_PIPE)) {
+            pouchGetItem(AP_ITEM_RETURN_PIPE);
         }
-        if (!ap_items_ContainsKeyItem(ITEM_TRIPLE_DIP)) {
-            pouchGetItem(ITEM_TRIPLE_DIP);
+        if (!ap_items_ContainsKeyItem(AP_ITEM_SAVE_BLOCK)) {
+            pouchGetItem(AP_ITEM_SAVE_BLOCK);
         }
     }
 

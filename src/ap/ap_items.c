@@ -40,19 +40,9 @@ BOOL pouchRemoveItem_vanilla(ItemType type);
 ItemWork* ap_itemGetFieldWork(void);
 MapObjectWork* ap_mobjGetFieldWork(void);
 
-// The mod's item ids (TTYDAP ItemId names)
-#define AP_ITEM_RETURN_PIPE ITEM_GOLDBOB_GUIDE_3_UNUSED // INVALID_ITEM_PAPER_0054, a key item
-#define AP_ITEM_TEN_COINS ITEM_GOLDBOB_GUIDE_2_UNUSED   // INVALID_ITEM_PAPER_0053
-#define AP_ITEM_SAVE_BLOCK ITEM_TRIPLE_DIP              // the Save Block key item (badge-range id)
-#define AP_ITEM_BRIEFCASE ITEM_UNUSED_DEFEND_BADGE_P    // SQUARE_DIAMOND_BADGE_P: the relocated Briefcase
-#define AP_ITEM_BOBBERY ITEM_FREE_SLOT_1_UNUSED         // INVALID_ITEM_006F
-#define AP_ITEM_MS_MOWZ ITEM_FREE_SLOT_2_UNUSED         // INVALID_ITEM_0070
-#define AP_ITEM_NOTHING ITEM_FREE_SLOT_3_UNUSED         // INVALID_ITEM_0071
-
 #define RECIPE_FLAG_BASE 6400     // GSWF(6400 + k): recipe k's check sent (rel_patch_definitions.h ap_cooking)
 #define RECIPE_COUNT 57
 #define INGREDIENT_FLAG_BASE 6460 // GSWF(6460 + k): ingredient k unlocked
-#define ITEM_DATA_COUNT BADGE_MAX // the mod's itemDataTable[0x153]
 
 // The run-integrity dirty flag GSW(1696) (the mod's RTA code, OWR.cpp kRunDirtyFlagAddr) and its reasons
 #define RUN_DIRTY_FLAG (gp->gSW[1696])
@@ -93,7 +83,7 @@ static const char* itemName(s32 item) {
     const char* nameKey;
     const char* searched;
 
-    if (item >= 0 && item < ITEM_DATA_COUNT) {
+    if (item >= 0 && item < ITEM_TYPE_MAX) {
         nameKey = itemDataTable[item].name;
         if (nameKey != NULL) {
             searched = msgSearch(nameKey);
@@ -626,8 +616,8 @@ static void pouchReAddReturnPipe(void) {
         addItemToKeyItems(AP_ITEM_SAVE_BLOCK);
     }
     // only if it was there: it isn't when a new file starts
-    if (pouchRemoveItem(AP_ITEM_RETURN_PIPE)) {
-        pouchGetItem(AP_ITEM_RETURN_PIPE);
+    if (removeItemFromKeyItems(AP_ITEM_RETURN_PIPE)) {
+        addItemToKeyItems(AP_ITEM_RETURN_PIPE);
     }
 }
 
@@ -705,19 +695,21 @@ static BOOL pouchGetItemImpl(s32 item) {
     }
 
     switch (item) {
-        case ITEM_SUPER_LUIGI1:
+        case AP_ITEM_AP_ITEM:
+            return 1;
+        case AP_ITEM_GOOMBELLA:
             partyJoin(PARTY_GOOMBELLA);
             return 1;
-        case ITEM_SUPER_LUIGI2:
+        case AP_ITEM_KOOPS:
             partyJoin(PARTY_KOOPS);
             return 1;
-        case ITEM_SUPER_LUIGI3:
+        case AP_ITEM_FLURRIE:
             partyJoin(PARTY_FLURRIE);
             return 1;
-        case ITEM_SUPER_LUIGI4:
+        case AP_ITEM_YOSHI:
             partyJoin(PARTY_YOSHI);
             return 1;
-        case ITEM_SUPER_LUIGI5:
+        case AP_ITEM_VIVIAN:
             partyJoin(PARTY_VIVIAN);
             return 1;
         case AP_ITEM_BOBBERY:
@@ -726,12 +718,22 @@ static BOOL pouchGetItemImpl(s32 item) {
         case AP_ITEM_MS_MOWZ:
             partyJoin(PARTY_MS_MOWZ);
             return 1;
-        case AP_ITEM_NOTHING:
+        case AP_ITEM_10_COINS:
+            pouchAddCoin(10);
             return 1;
         case AP_ITEM_RETURN_PIPE:
-            return pouchGetItem_vanilla(item); // without pouchReAddReturnPipe
-        case AP_ITEM_TEN_COINS:
-            pouchAddCoin(10);
+        case AP_ITEM_SAVE_BLOCK:
+            if (ap_items_ContainsKeyItem(item)) {
+                return 1;
+            }
+            return addItemToKeyItems((s16)item);
+        case AP_ITEM_WALRUS_WHISKERS:
+        case AP_ITEM_COURAGE_SHELL_PACK:
+        case AP_ITEM_BATTLE_TRUNK_PACK:
+            if (!addItemToKeyItems((s16)item)) {
+                return 0;
+            }
+            pouchReAddReturnPipe();
             return 1;
         case ITEM_BOOTS: // progressive
             switch (pouchGetJumpLv()) {
@@ -765,16 +767,6 @@ static BOOL pouchGetItemImpl(s32 item) {
                 pouchReAddReturnPipe();
             }
             return ret;
-        case AP_ITEM_BRIEFCASE:  // badge-range ids held as key items
-        case AP_ITEM_SAVE_BLOCK:
-            if (ap_items_ContainsKeyItem(item)) {
-                return 1;
-            }
-            if (!addItemToKeyItems(item)) {
-                return 0; // the key items are full
-            }
-            pouchReAddReturnPipe();
-            return 1; // given (evt_pouch_add_item, the shops' buy script, takes anything but 1 as a full bag)
         case ITEM_COCONUT:
             return giveTroubleItem(item, swByteGet(1719) >= 4);
         case ITEM_LIFE_SHROOM:
@@ -837,7 +829,6 @@ static BOOL isKeyCopyItem(s32 item) {
         case ITEM_GOLDEN_LEAF:
         case ITEM_HONEY_CANDY:
         case ITEM_FRIGHT_MASK:
-        case AP_ITEM_BRIEFCASE:
             return TRUE;
     }
     return FALSE;
@@ -845,6 +836,10 @@ static BOOL isKeyCopyItem(s32 item) {
 
 s32 ap_items_PouchCheckItem(u32 itemId) {
     s32 count;
+
+    if (itemId == AP_ITEM_COURAGE_SHELL_PACK || itemId == AP_ITEM_BATTLE_TRUNK_PACK) {
+        return ap_items_ContainsKeyItem((s16)itemId) ? 1 : 0;
+    }
 
     if (isKeyCopyItem((s32)itemId)) {
         // pouchGetItem parks the first copy of these in the key items while their trouble is open, but
@@ -867,6 +862,9 @@ BOOL ap_items_PouchRemoveDiscardedItem(ItemType type) {
 }
 
 BOOL ap_items_PouchRemoveItem(ItemType type) {
+    if (type == AP_ITEM_WALRUS_WHISKERS || type == AP_ITEM_COURAGE_SHELL_PACK || type == AP_ITEM_BATTLE_TRUNK_PACK) {
+        return removeItemFromKeyItems((s16)type);
+    }
     if (isKeyCopyItem(type)) {
         // these sit in the key items (pouchGetItem's copy): removed from there first
         if (removeItemFromKeyItems((s16)type)) {

@@ -4,6 +4,7 @@
 
 #include "tou_ap.h"
 #include "tou_ranking.h"
+#include "ap/items.h"
 #include "driver/swdrv.h"
 #include "evt/evt_item.h"
 #include "manager/evtmgr_cmd.h"
@@ -75,15 +76,19 @@ USER_FUNC(ap_tou_setRanking) {
     return EVT_RETURN_DONE;
 }
 
-// USER_FUNC(ap_tou_checkShorts, out): how many of the 20 trunk checks are collected
+// USER_FUNC(ap_tou_checkShorts, out): how many trunk checks are collected (one pack satisfies all 20)
 USER_FUNC(ap_tou_checkShorts) {
     s32 shortsChecked = 0;
     s32 i;
 
     (void)isFirstCall;
-    for (i = 0; i < 20; i++) {
-        if (swGet(IRI_13_FLAG_BASE + i) > 0) {
-            shortsChecked += 1;
+    if (ap_items_ContainsKeyItem(AP_ITEM_BATTLE_TRUNK_PACK)) {
+        shortsChecked = 20;
+    } else {
+        for (i = 0; i < 20; i++) {
+            if (swGet(IRI_13_FLAG_BASE + i) > 0) {
+                shortsChecked += 1;
+            }
         }
     }
     evtSetValue(event, event->args[0], shortsChecked);
